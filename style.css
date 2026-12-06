@@ -1,0 +1,255 @@
+/* Ale Bryle Salon Optyczny — style
+   Paleta z brand kitu: krem, mech, smoła, szałwia, piasek */
+:root{
+  --krem:#F7F4F0;
+  --mech:#40523D;
+  --mech-ciemny:#2E3B2C;
+  --smola:#121711;
+  --szalwia:#99B195;
+  --szalwia-jasna:#DCE5DA;
+  --piasek:#DCCCB6;
+  --tekst:#121711;
+  --tekst-2:#3D4A3B;
+  --linia:#C9C4BA;
+  --f-display:"Lexend",ui-sans-serif,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,sans-serif;
+  --miara:66ch;
+  --pad:clamp(1.25rem,4vw,3rem);
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;overflow-x:clip;background:var(--krem);color:var(--tekst);font-family:var(--f-body);font-size:1.0625rem;line-height:1.65;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--mech);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--mech);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--smola);color:var(--krem);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.12;letter-spacing:-.015em;margin:0 0 .6em;color:var(--smola)}
+h1{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+h2{font-size:clamp(1.65rem,3vw,2.4rem)}
+h3{font-size:1.25rem;letter-spacing:-.005em}
+p{margin:0 0 1em;max-width:var(--miara)}
+.lead{font-size:1.2rem;line-height:1.55;color:var(--tekst-2)}
+
+/* ---------- nagłówek ---------- */
+.site-header{background:var(--krem);border-bottom:1px solid var(--linia);position:sticky;top:0;z-index:50}
+.site-header .wrap{display:flex;align-items:center;gap:1.5rem;min-height:76px}
+.brand{display:block;flex:none}
+.brand img{height:46px;width:auto}
+.nav{margin-left:auto}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.6rem;align-items:center}
+.nav a{font-family:var(--f-display);font-size:.95rem;color:var(--smola);text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--szalwia)}
+.nav a[aria-current="page"]{border-bottom-color:var(--mech)}
+.tel-btn{font-family:var(--f-display);font-weight:600;background:var(--mech);color:var(--krem);text-decoration:none;padding:.7rem 1.15rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:.55rem}
+.tel-btn:hover{background:var(--mech-ciemny)}
+.tel-btn svg{width:18px;height:18px}
+.menu-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--smola);border-radius:999px;font:600 .95rem var(--f-display);padding:.55rem 1rem;color:var(--smola);cursor:pointer}
+@media (max-width:960px){
+  .menu-toggle{display:inline-block}
+  .site-header .tel-btn{display:none}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--krem);border-bottom:1px solid var(--linia);display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;align-items:flex-start;gap:0;padding:.5rem var(--pad) 1.25rem}
+  .nav li{width:100%;border-top:1px solid var(--linia)}
+  .nav a{display:block;padding:.95rem 0;font-size:1.1rem;border:0}
+}
+
+/* ---------- hero: tablica do badania wzroku ---------- */
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.chart{background:#FFFEFB;border:1px solid var(--linia);padding:clamp(1.5rem,3.5vw,2.75rem) clamp(1rem,3vw,2.25rem) 1.5rem;position:relative}
+.chart::before{content:"";position:absolute;left:50%;top:-14px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--krem);border:1px solid var(--linia)}
+.chart ol{list-style:none;margin:0;padding:0}
+.chart li{display:grid;grid-template-columns:2.4rem 1fr 2.4rem;align-items:center;gap:.5rem}
+.chart .row{font-family:var(--f-display);font-weight:600;text-align:center;color:var(--smola);letter-spacing:.18em;line-height:1.15;white-space:nowrap;padding:.22em 0;min-width:0}
+.chart .n,.chart .v{font-family:var(--f-body);font-size:.72rem;color:#6B7468;font-variant-numeric:tabular-nums}
+.chart .v{text-align:right}
+.chart li:nth-child(1) .row{font-size:clamp(3rem,6.4vw,4.6rem)}
+.chart li:nth-child(2) .row{font-size:clamp(2.1rem,4.4vw,3.2rem)}
+.chart li:nth-child(3) .row{font-size:clamp(1.45rem,3vw,2.15rem)}
+.chart li:nth-child(4) .row{font-size:clamp(1.05rem,2vw,1.45rem)}
+.chart li:nth-child(5) .row{font-size:clamp(.82rem,1.4vw,1rem)}
+.chart li:nth-child(6) .row{font-size:.66rem;letter-spacing:.04em;font-weight:400;font-family:var(--f-body);white-space:normal;line-height:1.4;padding-top:.5em}
+.chart li.red .row{border-bottom:2px solid #B23A2E;padding-bottom:.25em}
+.chart figcaption{margin-top:1.1rem;padding-top:.8rem;border-top:1px solid var(--linia);font-size:.85rem;color:var(--tekst-2);text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  .js .chart .row{filter:blur(7px);opacity:.55;transition:filter .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
+  .js .chart.focused .row{filter:blur(0);opacity:1}
+  .js .chart.focused li:nth-child(2) .row{transition-delay:.12s}
+  .js .chart.focused li:nth-child(3) .row{transition-delay:.24s}
+  .js .chart.focused li:nth-child(4) .row{transition-delay:.36s}
+  .js .chart.focused li:nth-child(5) .row{transition-delay:.48s}
+  .js .chart.focused li:nth-child(6) .row{transition-delay:.75s}
+  
+}
+.hero-copy .where{font-family:var(--f-display);font-size:1rem;color:var(--tekst-2);margin-bottom:1.1rem}
+.hero-copy h1{max-width:16ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin-top:1.8rem}
+.btn-big{font-size:1.1rem;padding:1rem 1.5rem}
+.text-link{font-family:var(--f-display);font-weight:600;color:var(--smola)}
+.status{display:flex;align-items:center;gap:.7rem;margin-top:1.6rem;font-family:var(--f-display);font-size:.98rem}
+.status .dot{width:14px;height:14px;border-radius:50%;border:3px solid var(--mech);background:transparent;flex:none}
+.status.is-open .dot{background:var(--szalwia)}
+.status.is-closed .dot{border-color:#8A7F70}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-copy{order:-1}
+}
+
+/* ---------- sekcje ---------- */
+.section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.section-mech{background:var(--mech);color:var(--krem)}
+.section-mech h2,.section-mech h3{color:var(--krem)}
+.section-mech p{color:#E6EAE3}
+.section-mech a{color:var(--krem)}
+.section-piasek{background:var(--piasek)}
+.section-szalwia{background:var(--szalwia-jasna)}
+.section-head{max-width:46rem;margin-bottom:2.5rem}
+
+/* bryle — intro */
+.bryle .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.bryle .big{font-family:var(--f-display);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:0;color:var(--krem);max-width:12ch}
+.bryle .big small{display:block;font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:400;letter-spacing:0;margin-top:1rem;color:var(--szalwia);max-width:28ch;line-height:1.35}
+.facts{list-style:none;margin:1.8rem 0 0;padding:0;border-top:1px solid rgba(247,244,240,.25)}
+.facts li{padding:.85rem 0;border-bottom:1px solid rgba(247,244,240,.25);display:grid;grid-template-columns:11rem 1fr;gap:1rem}
+.facts b{font-family:var(--f-display);font-weight:600;color:var(--szalwia)}
+@media (max-width:760px){.bryle .wrap{grid-template-columns:1fr}.facts li{grid-template-columns:1fr;gap:.15rem}}
+
+/* recepta / cennik */
+.rx{width:100%;border-collapse:collapse;background:#FFFEFB;border:2px solid var(--smola);font-variant-numeric:tabular-nums}
+.rx caption{caption-side:top;text-align:left;font-family:var(--f-display);font-size:.95rem;padding:0 0 .7rem;color:var(--tekst-2)}
+.rx th,.rx td{text-align:left;padding:1rem 1.1rem;border-bottom:1px solid var(--linia);vertical-align:top}
+.rx thead th{font-family:var(--f-display);font-weight:600;font-size:.85rem;background:var(--smola);color:var(--krem);border-bottom:0}
+.rx tbody th{font-family:var(--f-display);font-weight:600;font-size:1.05rem;width:32%}
+.rx td.price{white-space:nowrap;font-family:var(--f-display);font-weight:600;font-size:1.15rem;text-align:right;width:8.5rem}
+.rx thead th:last-child{text-align:right}
+.rx tbody tr:last-child>*{border-bottom:0}
+.rx td a{font-weight:700}
+.note{font-size:.9rem;color:var(--tekst-2);margin-top:1rem}
+@media (max-width:640px){
+  .rx thead{display:none}
+  .rx tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--linia)}
+  .rx tbody th,.rx td{border:0;width:auto}
+  .rx tbody th{padding-bottom:.2rem}
+  .rx td.price{grid-column:2;grid-row:1;padding-bottom:.2rem}
+  .rx td.desc{grid-column:1/-1;padding-top:0;font-size:.95rem}
+}
+
+/* optometrystka */
+.who .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.lens{aspect-ratio:1;border-radius:50%;background:var(--szalwia);display:flex;align-items:center;justify-content:center;text-align:center;padding:16%;position:relative;max-width:420px;width:100%;container-type:inline-size;margin-inline:auto}
+.lens::after{content:"";position:absolute;inset:7%;border-radius:50%;border:2px solid rgba(18,23,17,.55)}
+.lens p{font-family:var(--f-display);font-weight:600;font-size:1.6rem;font-size:clamp(1rem,8cqi,1.9rem);line-height:1.15;margin:0;color:var(--smola);width:100%;max-width:100%;overflow-wrap:anywhere;position:relative;z-index:1}
+.lens p span{display:block;font-weight:400;font-size:.58em;line-height:1.3;margin-top:.6rem;font-family:var(--f-body)}
+.creds{margin:1.5rem 0 0;display:grid;grid-template-columns:max-content 1fr;gap:.55rem 1.5rem}
+.creds dt{font-family:var(--f-display);font-weight:600;font-size:.92rem;color:var(--mech)}
+.creds dd{margin:0}
+@media (max-width:760px){.who .wrap{grid-template-columns:1fr}.lens{max-width:280px}.creds{grid-template-columns:1fr;gap:.1rem}.creds dd{margin-bottom:.7rem}}
+
+/* przebieg wizyty — prawdziwa sekwencja */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;counter-reset:krok;position:relative}
+.steps::before{content:"";position:absolute;left:24px;width:calc(75% + 1.5rem);top:24px;height:2px;background:var(--smola)}
+.steps li{counter-increment:krok;position:relative}
+.steps li::before{content:counter(krok);display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--krem);border:2px solid var(--smola);font:600 1.15rem var(--f-display);margin-bottom:1.1rem;position:relative}
+.section-szalwia .steps li::before{background:var(--szalwia-jasna)}
+.steps h3{font-size:1.15rem}
+.steps p{font-size:.98rem;margin:0}
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr;gap:1.6rem}
+  .steps::before{left:24px;right:auto;top:24px;bottom:24px;width:2px;height:auto}
+  .steps li{padding-left:4.5rem}
+  .steps li::before{position:absolute;left:0;top:-.3rem}
+}
+
+/* godziny + dojazd */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4.5rem)}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:.7rem .4rem;border-bottom:1px solid var(--linia);text-align:left}
+.hours th{font-family:var(--f-display);font-weight:400}
+.hours td{text-align:right}
+.hours tr.today th,.hours tr.today td{font-weight:700;background:var(--szalwia-jasna)}
+.hours tr.today th{font-weight:600;padding-left:.8rem}
+.hours tr.today td{padding-right:.8rem}
+.hours tr.today th::after{content:" (dziś)";font-weight:400;font-size:.85em;color:var(--tekst-2)}
+address{font-style:normal;font-size:1.15rem;line-height:1.55}
+.map-box{margin-top:1.5rem;border:1px solid var(--smola);aspect-ratio:4/3;background:var(--szalwia-jasna);position:relative;overflow:hidden}
+.map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.inline-links{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:1.2rem;font-family:var(--f-display);font-weight:600}
+@media (max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:52rem}
+.faq details{border-top:1px solid var(--smola)}
+.faq details:last-child{border-bottom:1px solid var(--smola)}
+.faq summary{list-style:none;cursor:pointer;font:600 1.12rem/1.35 var(--f-display);padding:1.15rem 3rem 1.15rem 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:.3rem;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:2px solid var(--smola);background:linear-gradient(var(--smola),var(--smola)) center/10px 2px no-repeat,linear-gradient(var(--smola),var(--smola)) center/2px 10px no-repeat}
+.faq details[open] summary::after{background:linear-gradient(var(--smola),var(--smola)) center/10px 2px no-repeat;background-color:var(--szalwia)}
+.faq .a{padding:0 0 1.3rem}
+.faq .a p:last-child{margin-bottom:0}
+
+/* podstrony */
+.page-head{padding:clamp(2.2rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-bottom:1px solid var(--linia)}
+.crumbs ol{list-style:none;margin:0 0 1.4rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;font-size:.9rem;color:var(--tekst-2)}
+.crumbs li+li::before{content:"/";margin-right:.4rem;color:var(--linia)}
+.crumbs a{color:var(--tekst-2)}
+.page-head h1{max-width:22ch}
+.page-body .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(2rem,6vw,5rem);padding-top:clamp(2.5rem,5vw,4rem);padding-bottom:clamp(3rem,6vw,5rem)}
+.prose h2{font-size:clamp(1.45rem,2.4vw,1.9rem);margin-top:2.2em}
+.prose h2:first-child{margin-top:0}
+.prose h3{margin-top:1.6em}
+.prose ul,.prose ol{padding-left:1.2rem;max-width:var(--miara)}
+.prose li{margin-bottom:.45em}
+.prose ul li::marker{color:var(--mech)}
+.aside{align-self:start;position:sticky;top:100px}
+.aside-box{border:2px solid var(--smola);background:#FFFEFB;padding:1.4rem}
+.aside-box h2{font-size:1.15rem;margin-bottom:.8rem}
+.aside-box .price{font:600 2rem/1 var(--f-display);margin:.2rem 0 .3rem}
+.aside-box p{font-size:.95rem}
+.aside-box .tel-btn{width:100%;justify-content:center;margin-top:.4rem}
+.aside-box + .aside-box{margin-top:1.2rem;border-width:1px}
+.mini-hours{font-size:.92rem;margin:0;padding:0;list-style:none}
+.mini-hours li{display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px dotted var(--linia)}
+.related{border-top:1px solid var(--linia);padding:2.5rem 0 0;margin-top:3rem}
+.related ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.7rem}
+.related a{display:inline-block;border:1px solid var(--smola);border-radius:999px;padding:.55rem 1.1rem;text-decoration:none;color:var(--smola);font-family:var(--f-display)}
+.related a:hover{background:var(--szalwia-jasna)}
+@media (max-width:900px){.page-body .wrap{grid-template-columns:1fr}.aside{position:static}}
+
+/* stopka */
+.site-footer{background:var(--smola);color:#D8DDD5;padding:clamp(3rem,6vw,4.5rem) 0 6rem;font-size:.98rem}
+.site-footer a{color:#F7F4F0}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem}
+.site-footer h2{font-size:1rem;color:var(--szalwia);margin-bottom:.9rem}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.45rem}
+.foot-logo img{height:64px;width:auto;margin-bottom:1.2rem}
+.foot-bottom{margin-top:3rem;padding-top:1.4rem;border-top:1px solid #2C352B;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.85rem;color:#A9B1A6}
+.foot-bottom a{color:#D8DDD5}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.foot-grid{grid-template-columns:1fr}}
+
+/* przyklejony pasek na telefonie */
+.callbar{display:none}
+@media (max-width:760px){
+  .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--smola);padding:.55rem .55rem calc(.55rem + env(safe-area-inset-bottom));gap:.55rem}
+  .callbar a{display:flex;justify-content:center;align-items:center;gap:.5rem;padding:.85rem;border-radius:999px;font:600 1rem var(--f-display);text-decoration:none}
+  .callbar .c1{background:var(--szalwia);color:var(--smola)}
+  .callbar .c2{border:1px solid #5B6858;color:var(--krem)}
+  .site-footer{padding-bottom:7rem}
+}
+
+/* 404 */
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.page-body address{margin-bottom:.4rem}
+.prose .map-box{max-width:var(--miara)}
+.prose .hours{max-width:32rem}
+.mini-hours li.today{font-weight:700;background:var(--szalwia-jasna);padding-left:.4rem;padding-right:.4rem}
+@media (max-width:640px){.rx td.price{white-space:normal;max-width:7.5rem;text-align:right;font-size:1.05rem;line-height:1.25}}
+
+.lorem{color:#7A7F76}
