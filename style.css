@@ -253,3 +253,27 @@ address{font-style:normal;font-size:1.15rem;line-height:1.55}
 @media (max-width:640px){.rx td.price{white-space:normal;max-width:7.5rem;text-align:right;font-size:1.05rem;line-height:1.25}}
 
 .lorem{color:#7A7F76}
+
+/* ikony social media */
+.social{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.social a{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}
+.social a span{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.social a:hover span{text-decoration-thickness:2px}
+.social svg{width:20px;height:20px;flex:none;padding:7px;box-sizing:content-box;border-radius:50%;border:1px solid #4A5547;color:var(--szalwia)}
+.social a:hover svg{background:var(--szalwia);color:var(--smola);border-color:var(--szalwia)}
+.site-footer .social li{margin:0}
+.social-light{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:1rem;font-family:var(--f-display);font-weight:600}
+.social-light svg{border-color:var(--smola);color:var(--smola)}
+.social-light a:hover svg{color:var(--krem);background:var(--mech);border-color:var(--mech)}
+
+/* menu mobilne: wyraźne pozycje z kółkiem jak soczewka */
+@media (max-width:960px){
+  .nav{background:var(--szalwia-jasna);box-shadow:0 10px 24px -18px rgba(18,23,17,.6)}
+  .nav li{border-top:1px solid rgba(18,23,17,.14)}
+  .nav li:first-child{border-top:0}
+  .nav a{display:flex;align-items:center;gap:.9rem;padding:1rem 0}
+  .nav a::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--mech);flex:none}
+  .nav a[aria-current="page"]::before{background:var(--mech)}
+  .nav a[aria-current="page"]{font-weight:600}
+  .nav a::after{content:"";margin-left:auto;width:8px;height:8px;border-top:2px solid var(--smola);border-right:2px solid var(--smola);transform:rotate(45deg);margin-right:.3rem}
+}
