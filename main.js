@@ -71,4 +71,16 @@
     el.hidden = false;
   });
 
+
+
+  // Kroki wizyty: animacja raz, gdy lista pojawi się na ekranie
+  var steps = document.querySelector('.steps');
+  if (steps) {
+    if ('IntersectionObserver' in window) {
+      var so = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { steps.classList.add('in'); so.disconnect(); }
+      }, { threshold: .35 });
+      so.observe(steps);
+    } else steps.classList.add('in');
+  }
 })();

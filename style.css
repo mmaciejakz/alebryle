@@ -115,7 +115,7 @@ p{margin:0 0 1em;max-width:var(--miara)}
 .bryle .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,6rem);align-items:start}
 .bryle .big{font-family:var(--f-display);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:0;color:var(--krem);max-width:12ch}
 .bryle .big small{display:block;font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:400;letter-spacing:0;margin-top:1rem;color:var(--szalwia);max-width:28ch;line-height:1.35}
-.facts{list-style:none;margin:1.8rem 0 0;padding:0;border-top:1px solid rgba(247,244,240,.25)}
+.facts{list-style:none;margin:1.8rem 0 0;padding:0;border-top:1px solid rgba(18,23,17,.22)}
 .facts li{padding:.85rem 0;border-bottom:1px solid rgba(247,244,240,.25);display:grid;grid-template-columns:11rem 1fr;gap:1rem}
 .facts b{font-family:var(--f-display);font-weight:600;color:var(--szalwia)}
 @media (max-width:760px){.bryle .wrap{grid-template-columns:1fr}.facts li{grid-template-columns:1fr;gap:.15rem}}
@@ -153,7 +153,7 @@ p{margin:0 0 1em;max-width:var(--miara)}
 
 /* przebieg wizyty — prawdziwa sekwencja */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;counter-reset:krok;position:relative}
-.steps::before{content:"";position:absolute;left:24px;width:calc(75% + 1.5rem);top:24px;height:2px;background:var(--smola)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:50px;top:24px;width:calc(100% + 2rem - 50px);height:2px;background:var(--smola)}
 .steps li{counter-increment:krok;position:relative}
 .steps li::before{content:counter(krok);display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--krem);border:2px solid var(--smola);font:600 1.15rem var(--f-display);margin-bottom:1.1rem;position:relative}
 .section-szalwia .steps li::before{background:var(--szalwia-jasna)}
@@ -161,7 +161,7 @@ p{margin:0 0 1em;max-width:var(--miara)}
 .steps p{font-size:.98rem;margin:0}
 @media (max-width:860px){
   .steps{grid-template-columns:1fr;gap:1.6rem}
-  .steps::before{left:24px;right:auto;top:24px;bottom:24px;width:2px;height:auto}
+  .steps li:not(:last-child)::after{left:24px;top:calc(50px - .3rem);width:2px;height:calc(100% + 1.6rem - 50px + .3rem)}
   .steps li{padding-left:4.5rem}
   .steps li::before{position:absolute;left:0;top:-.3rem}
 }
@@ -276,4 +276,74 @@ address{font-style:normal;font-size:1.15rem;line-height:1.55}
   .nav a[aria-current="page"]::before{background:var(--mech)}
   .nav a[aria-current="page"]{font-weight:600}
   .nav a::after{content:"";margin-left:auto;width:8px;height:8px;border-top:2px solid var(--smola);border-right:2px solid var(--smola);transform:rotate(45deg);margin-right:.3rem}
+}
+
+/* hero: zdjęcie salonu jako nieruchome tło (działa też na iOS, bez background-attachment) */
+.hero{position:relative;clip-path:inset(0);isolation:isolate;background:var(--smola)}
+.hero::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(18,23,17,.25) 0%,rgba(18,23,17,.55) 45%,rgba(18,23,17,.78) 100%),
+  url("hero-salon-optyczny-leszno.jpg") center/cover no-repeat}
+.hero-copy h1,.hero-copy .where,.hero-copy .lead,.hero .status,.hero .text-link{color:var(--krem)}
+.hero-copy .where,.hero-copy .lead{color:#E3E8E0}
+.hero .status .dot{border-color:var(--szalwia)}
+.hero .tel-btn{background:var(--szalwia);color:var(--smola)}
+.hero .tel-btn:hover{background:#B3C8AF}
+.hero .chart{box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.hero .chart::before{background:var(--smola);border-color:#5B6858}
+.hero .text-link:focus-visible,.hero .tel-btn:focus-visible{outline-color:var(--szalwia)}
+@media (max-width:860px){
+  .hero::before{background:linear-gradient(180deg,rgba(18,23,17,.72),rgba(18,23,17,.55)),url("hero-salon-optyczny-leszno.jpg") 30% center/cover no-repeat}
+}
+
+/* „Zajrzyj do salonu”: zdjęcie do krawędzi ekranu + panel w kolorze mchu */
+.salon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--piasek);color:var(--smola)}
+.salon-photo{margin:0;min-height:100%;position:relative}
+.salon-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;min-height:560px;max-height:820px}
+.salon-text{align-self:center;padding:clamp(3rem,7vw,6rem) var(--pad);max-width:calc(var(--wrap) / 2)}
+.salon-text h2{color:var(--smola);max-width:14ch}
+.salon-text p{color:var(--tekst-2);font-size:1.12rem}
+.salon-facts{display:grid;grid-template-columns:max-content 1fr;gap:0;margin:1.8rem 0 2rem;border-top:1px solid rgba(18,23,17,.22)}
+.salon-facts dt,.salon-facts dd{margin:0;padding:.8rem 0;border-bottom:1px solid rgba(18,23,17,.22)}
+.salon-facts dt{font-family:var(--f-display);font-weight:600;color:var(--mech);padding-right:1.5rem}
+
+
+@media (max-width:860px){
+  .salon{grid-template-columns:1fr}
+  .salon-photo img{min-height:0;max-height:none;aspect-ratio:4/5}
+  .salon-text{max-width:none}
+}
+
+/* kółko optometrystki ze zdjęciem: soczewka z podpisem na dole */
+.lens{margin:0;padding:0;overflow:hidden;align-items:flex-end;background:var(--mech);max-width:380px}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.lens::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:1;
+  background:linear-gradient(180deg,rgba(18,23,17,0) 45%,rgba(18,23,17,.55) 68%,rgba(18,23,17,.85) 100%)}
+.lens::after{display:none}
+.lens figcaption{position:relative;z-index:3;width:100%;text-align:center;padding:0 20% 16%;
+  font-family:var(--f-display);font-weight:600;font-size:1.3rem;font-size:clamp(.95rem,6.2cqi,1.5rem);line-height:1.12;color:var(--krem)}
+.lens figcaption span{display:block;font:400 .58em/1.3 var(--f-body);margin-top:.35rem;color:var(--szalwia-jasna)}
+@media (max-width:760px){.lens{max-width:300px}}
+
+/* „Jak wygląda wizyta”: kroki pojawiają się po kolei, linia rysuje się od kropki do kropki */
+@media (prefers-reduced-motion:no-preference){
+  .js .steps li::before{transform:scale(.4);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+  .js .steps li h3,.js .steps li p{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+  .js .steps li:not(:last-child)::after{transform:scaleX(0);transform-origin:left center;transition:transform .5s ease-out}
+  .js .steps.in li::before{transform:none;opacity:1}
+  .js .steps.in li h3,.js .steps.in li p{opacity:1;transform:none}
+  .js .steps.in li:not(:last-child)::after{transform:none}
+  .js .steps.in li:nth-child(1)::before{transition-delay:0s}
+  .js .steps.in li:nth-child(1) h3,.js .steps.in li:nth-child(1) p{transition-delay:.1s}
+  .js .steps.in li:nth-child(1)::after{transition-delay:.25s}
+  .js .steps.in li:nth-child(2)::before{transition-delay:.65s}
+  .js .steps.in li:nth-child(2) h3,.js .steps.in li:nth-child(2) p{transition-delay:.75s}
+  .js .steps.in li:nth-child(2)::after{transition-delay:.9s}
+  .js .steps.in li:nth-child(3)::before{transition-delay:1.3s}
+  .js .steps.in li:nth-child(3) h3,.js .steps.in li:nth-child(3) p{transition-delay:1.4s}
+  .js .steps.in li:nth-child(3)::after{transition-delay:1.55s}
+  .js .steps.in li:nth-child(4)::before{transition-delay:1.95s}
+  .js .steps.in li:nth-child(4) h3,.js .steps.in li:nth-child(4) p{transition-delay:2.05s}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:860px){
+  .js .steps li:not(:last-child)::after{transform:scaleY(0);transform-origin:center top}
 }
