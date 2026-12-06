@@ -347,3 +347,18 @@ address{font-style:normal;font-size:1.15rem;line-height:1.55}
 @media (prefers-reduced-motion:no-preference) and (max-width:860px){
   .js .steps li:not(:last-child)::after{transform:scaleY(0);transform-origin:center top}
 }
+
+/* „Zajrzyj do salonu”: marki szkieł */
+.salon-lead{font-size:1.25rem!important;line-height:1.5;color:var(--smola)!important}
+.brands{list-style:none;margin:.2rem 0 2rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.brands li{border:1px solid rgba(18,23,17,.35);border-radius:999px;padding:.4rem .95rem;font-family:var(--f-display);font-size:.95rem}
+
+/* pasek z wyróżnieniami pod hero */
+.perks{background:var(--szalwia);color:var(--smola)}
+.perks .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.perk{margin:0;max-width:none;padding:clamp(1.4rem,3vw,2rem) 0;display:flex;align-items:center;gap:1.1rem}
+.perk+.perk{border-left:1px solid rgba(18,23,17,.3);padding-left:clamp(1.5rem,4vw,3rem)}
+.perk::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;border:3px solid var(--smola);box-shadow:inset 0 0 0 4px var(--szalwia),inset 0 0 0 11px var(--smola)}
+.perk b{display:block;font:600 clamp(1.2rem,2.2vw,1.6rem)/1.15 var(--f-display)}
+.perk>span>span{display:block;font-size:.98rem;color:#2B3529;margin-top:.2rem}
+@media (max-width:700px){.perks .wrap{grid-template-columns:1fr}.perk+.perk{border-left:0;border-top:1px solid rgba(18,23,17,.3);padding-left:0}}
