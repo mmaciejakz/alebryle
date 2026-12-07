@@ -83,4 +83,13 @@
       so.observe(steps);
     } else steps.classList.add('in');
   }
+
+  // Karuzela marek ma tę samą wysokość co pasek „Okulary w 2 dni robocze”
+  var perks = document.querySelector('.perks'), brow = document.querySelector('.brands-row');
+  if (perks && brow) {
+    var syncH = function () { brow.style.setProperty('--perks-h', perks.offsetHeight + 'px'); };
+    syncH();
+    addEventListener('resize', syncH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncH);
+  }
 })();

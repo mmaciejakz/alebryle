@@ -441,3 +441,23 @@ address{font-style:normal;font-size:1.15rem;line-height:1.55}
   .site-footer address{font-size:.95rem}
   .foot-hours li{font-size:.8rem;white-space:nowrap;margin-bottom:.35rem}
 }
+
+
+/* karuzela marek: jeden rząd, wysokość jak pasek „Okulary w 2 dni” */
+.brands-band{padding:0}
+.brands-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2rem;padding-top:clamp(1.4rem,3vw,2rem);padding-bottom:clamp(1.4rem,3vw,2rem)}
+.brands-head{display:block;margin:0}
+.brands-head h2{font-size:clamp(1.2rem,2.2vw,1.6rem);margin:0 0 .25rem}
+.brands-head p{font-size:.92rem;font-weight:400;display:block}
+.marquee-track li{min-width:0;padding:0 2rem;gap:.25rem}
+.marquee-track .logo{height:auto;font-size:clamp(1.2rem,1.9vw,1.5rem)}
+.marquee-track .kind{font-size:.78rem}
+@media (max-width:700px){
+  .brands-row{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+  .marquee{margin:0 calc(var(--pad) * -1)}
+  .marquee-track li{padding:0 1.5rem}
+}
+.brands-row{min-height:var(--perks-h,auto);box-sizing:border-box}
+.brands-row{align-content:center}
+.brands-head p{font-weight:600;font-size:.98rem}
+@media (max-width:700px){.brands-row{row-gap:1.4rem}}
