@@ -64,6 +64,14 @@
     ? 'Teraz otwarte, zapraszamy do ' + h[1] + ':00'
     : 'Teraz zamknięte. Otwieramy ' + nextOpening(now.day, now.mins);
 
+  // Nagłówek zwęża się po przewinięciu
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-compact', window.scrollY > 40); };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   document.querySelectorAll('.status').forEach(function (el) {
     el.classList.add(isOpen ? 'is-open' : 'is-closed');
     var t = el.querySelector('.status-text');

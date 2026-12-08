@@ -461,3 +461,47 @@ address{font-style:normal;font-size:1.15rem;line-height:1.55}
 .brands-row{align-content:center}
 .brands-head p{font-weight:600;font-size:.98rem}
 @media (max-width:700px){.brands-row{row-gap:1.4rem}}
+
+
+/* nagłówek: zwężanie przy przewijaniu */
+.site-header .wrap{transition:min-height .25s ease}
+.brand img{transition:height .25s ease}
+.site-header.is-compact{box-shadow:0 6px 18px -14px rgba(18,23,17,.5)}
+.site-header.is-compact .wrap{min-height:60px}
+.site-header.is-compact .brand img{height:36px}
+@media (prefers-reduced-motion:reduce){.site-header .wrap,.brand img{transition:none}}
+.nav a{white-space:nowrap}
+@media (min-width:961px){.nav ul{gap:1.3rem}.site-header .wrap{gap:1.2rem}}
+
+/* karuzela: prawdziwe logotypy (białe pliki, w pasie szałwii przyciemnione do koloru tekstu) */
+.marquee-track{animation-duration:110s}
+.marquee-track li{padding:0 1.6rem}
+.marquee-track .logo{height:46px}
+.marquee-track .logo img{height:46px;width:auto;max-width:150px;object-fit:contain;filter:brightness(0);opacity:.82}
+@media (max-width:600px){.marquee-track{animation-duration:90s}.marquee-track .logo,.marquee-track .logo img{height:38px}.marquee-track .logo img{max-width:120px}}
+.marquee-track .logo,.marquee-track .logo img{height:40px}
+@media (max-width:600px){.marquee-track .logo,.marquee-track .logo img{height:36px}}
+/* logotypy: wysokość ustawiana per marka (podobna „waga” wizualna), pole stałej wysokości */
+.marquee-track .logo{height:40px}
+.marquee-track .logo img{max-width:none;width:auto}
+@media (max-width:600px){.marquee-track .logo{height:36px}.marquee-track .logo img{transform:scale(.88)}}
+
+/* szkła: statyczne logotypy nad przyciskiem w „Zajrzyj do salonu” */
+.lens-logos{list-style:none;margin:.4rem 0 2rem;padding:1.2rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2.5rem;
+  border-top:1px solid rgba(18,23,17,.22);border-bottom:1px solid rgba(18,23,17,.22)}
+.lens-logos img{width:auto;filter:brightness(0);opacity:.85;display:block}
+.marquee-track li{gap:0}
+@media (max-width:600px){.lens-logos{gap:1rem;justify-content:space-between;flex-wrap:nowrap}.lens-logos img{height:auto!important;max-height:24px;max-width:27vw}}
+
+/* szkła: trzy równe pola z cienkimi kreskami między nimi, logo wyśrodkowane */
+.lens-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;flex-wrap:nowrap;max-width:30rem}
+.lens-logos li{display:flex;align-items:center;justify-content:center;height:72px;padding:0 1rem}
+.lens-logos li+li{border-left:1px solid rgba(18,23,17,.22)}
+.lens-logos img{height:auto!important;max-height:26px;max-width:100%}
+@media (max-width:600px){.lens-logos{max-width:none}.lens-logos li{height:60px;padding:0 .6rem}.lens-logos img{max-height:20px;max-width:100%}}
+@media (max-width:700px){.brands-row{min-height:0;padding-top:1.3rem;padding-bottom:1.3rem;row-gap:.9rem}.brands-head h2{font-size:1.1rem}}
+@media (max-width:700px){.brands-head{text-align:center}}
+
+/* hero: druga część nagłówka lżejsza (semibold vs bold) */
+.hero-copy h1{font-weight:700}
+.hero-copy h1 .h1-soft{font-weight:500}
